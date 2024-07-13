@@ -12,3 +12,5 @@ BEGIN
 END $$;
 
 ```
+
+Inspired by https://supabase.com/blog/matryoshka-embeddings
