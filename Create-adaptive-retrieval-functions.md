@@ -23,7 +23,7 @@ Ideally, it should be a single function that takes the partition index as a para
 
 ```sql
 create or replace function match_articles_light_part_0_adaptive(
-  query_embedding vector(3072),
+  query_embedding vector(1536),
   match_count int
 )
 returns setof articles_light_partition_0
@@ -45,7 +45,7 @@ limit least(match_count, 200);
 $$;
 
 create or replace function match_articles_light_part_1_adaptive(
-  query_embedding vector(3072),
+  query_embedding vector(1536),
   match_count int
 )
 returns setof articles_light_partition_1
@@ -67,7 +67,7 @@ limit least(match_count, 200);
 $$;
 
 create or replace function match_articles_light_part_2_adaptive(
-  query_embedding vector(3072),
+  query_embedding vector(1536),
   match_count int
 )
 returns setof articles_light_partition_2
@@ -90,7 +90,7 @@ $$;
 
 
 create or replace function match_articles_light_part_3_adaptive(
-  query_embedding vector(3072),
+  query_embedding vector(1536),
   match_count int
 )
 returns setof articles_light_partition_3
@@ -113,7 +113,7 @@ $$;
 
 
 create or replace function match_articles_light_part_4_adaptive(
-  query_embedding vector(3072),
+  query_embedding vector(1536),
   match_count int
 )
 returns setof articles_light_partition_4
@@ -156,7 +156,7 @@ END $$;
 
 ```sql
 create or replace function match_decisions_part_0_adaptive(
-  query_embedding vector(3072),
+  query_embedding vector(1536),
   match_count int
 )
 returns setof legaldecisions_part_0
@@ -178,7 +178,7 @@ limit least(match_count, 200);
 $$;
 
 create or replace function match_decisions_part_1_adaptive(
-  query_embedding vector(3072),
+  query_embedding vector(1536),
   match_count int
 )
 returns setof legaldecisions_part_1
@@ -200,7 +200,7 @@ limit least(match_count, 200);
 $$;
 
 create or replace function match_decisions_part_2_adaptive(
-  query_embedding vector(3072),
+  query_embedding vector(1536),
   match_count int
 )
 returns setof legaldecisions_part_2
