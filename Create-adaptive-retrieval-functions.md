@@ -221,3 +221,90 @@ order by embeddings <#> query_embedding asc
 limit least(match_count, 200);
 $$;
 ```
+
+# Doctrines
+
+1. Create Indexes
+
+```sql
+DO $$ 
+DECLARE 
+    partition_number INT;
+BEGIN
+    FOR partition_number IN 0..2 LOOP
+        EXECUTE format('CREATE INDEX legal_doctrine_index_%s ON legaldoctrine_part_%s
+                        using hnsw ((sub_vector(embeddings, 256)::vector(256)) vector_ip_ops)
+                        with (m = 32, ef_construction = 400);', partition_number, partition_number);
+    END LOOP;
+END $$;
+```
+
+2. Create functions
+
+```sql
+create or replace function match_doctrines_part_0_adaptive(
+  query_embedding vector(1536),
+  match_count int
+)
+returns setof legaldoctrine_part_0
+language sql
+as $$
+with shortlist as (
+  select *
+  from legaldoctrine_part_0
+  order by
+    sub_vector(embeddings, 256)::vector(256) <#> (
+      select sub_vector(query_embedding, 256)::vector(256)
+    ) asc
+  limit match_count * 8
+)
+select *
+from shortlist
+order by embeddings <#> query_embedding asc
+limit least(match_count, 200);
+$$;
+
+create or replace function match_doctrines_part_1_adaptive(
+  query_embedding vector(1536),
+  match_count int
+)
+returns setof legaldoctrine_part_1
+language sql
+as $$
+with shortlist as (
+  select *
+  from legaldoctrine_part_1
+  order by
+    sub_vector(embeddings, 256)::vector(256) <#> (
+      select sub_vector(query_embedding, 256)::vector(256)
+    ) asc
+  limit match_count * 8
+)
+select *
+from shortlist
+order by embeddings <#> query_embedding asc
+limit least(match_count, 200);
+$$;
+
+create or replace function match_doctrines_part_2_adaptive(
+  query_embedding vector(1536),
+  match_count int
+)
+returns setof legaldoctrine_part_2
+language sql
+as $$
+with shortlist as (
+  select *
+  from legaldoctrine_part_2
+  order by
+    sub_vector(embeddings, 256)::vector(256) <#> (
+      select sub_vector(query_embedding, 256)::vector(256)
+    ) asc
+  limit match_count * 8
+)
+select *
+from shortlist
+order by embeddings <#> query_embedding asc
+limit least(match_count, 200);
+$$;
+```
