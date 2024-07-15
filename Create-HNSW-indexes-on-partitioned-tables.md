@@ -1,4 +1,4 @@
-# Articles
+Example for creating simple HNSW indexes on partitioned tables:
 
 ```sql
 DO $$ 
@@ -12,5 +12,3 @@ BEGIN
 END $$;
 
 ```
-
-Inspired by https://supabase.com/blog/matryoshka-embeddings
