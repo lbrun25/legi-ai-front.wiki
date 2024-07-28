@@ -99,6 +99,28 @@ CREATE TABLE articles_code_travail PARTITION of articles_large for VALUES IN ('C
 CREATE TABLE articles_code_securite_sociale PARTITION of articles_large for VALUES IN ('Code de la sécurité sociale');
 ```
 
+### Create partitioned tables by hash ID of a partitioned table code
+
+```sql
+ALTER TABLE articles_code_travail RENAME TO "articles_code_travail_old";
+
+ALTER TABLE articles_large detach partition articles_code_travail_old;
+
+CREATE TABLE articles_code_travail PARTITION OF articles_large FOR VALUES IN ('Code du travail') partition by hash (id);
+
+CREATE TABLE articles_code_travail_partition_0 PARTITION OF articles_code_travail FOR VALUES WITH (MODULUS 5, REMAINDER 0);
+CREATE TABLE articles_code_travail_partition_1 PARTITION OF articles_code_travail FOR VALUES WITH (MODULUS 5, REMAINDER 1);
+CREATE TABLE articles_code_travail_partition_2 PARTITION OF articles_code_travail FOR VALUES WITH (MODULUS 5, REMAINDER 2);
+CREATE TABLE articles_code_travail_partition_3 PARTITION OF articles_code_travail FOR VALUES WITH (MODULUS 5, REMAINDER 3);
+CREATE TABLE articles_code_travail_partition_4 PARTITION OF articles_code_travail FOR VALUES WITH (MODULUS 5, REMAINDER 4);
+
+INSERT INTO articles_code_travail (id, "embeddedText", embedding, created_at, updated_at, url, source, number, content, context, "startDate", "endDate", "isRepealed")
+SELECT id, "embeddedText", embedding, created_at, updated_at, url, source, number, content, context, "startDate", "endDate", "isRepealed"
+FROM articles_code_travail_old;
+
+DROP table articles_code_travail_old;
+```
+
 # Doctrine
 
 If you want to create partitions on an existing table, rename the old table to keep a backup:
