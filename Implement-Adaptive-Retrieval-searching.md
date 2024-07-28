@@ -135,6 +135,34 @@ limit least(match_count, 200);
 $$;
 ```
 
+## Articles large
+
+For each code, create an adaptive method:
+
+```sql
+create or replace function match_articles_code_penal_adaptive(
+  query_embedding halfvec(3072),
+  match_count int
+)
+returns setof articles_code_penal
+language sql
+as $$
+with shortlist as (
+  select *
+  from articles_code_penal
+  order by
+    sub_vector(embedding, 512)::vector(512) <#> (
+      select sub_vector(query_embedding, 512)::vector(512)
+    ) asc
+  limit match_count * 8
+)
+select *
+from shortlist
+order by embedding <#> query_embedding asc
+limit least(match_count, 200);
+$$;
+```
+
 # Legal Decisions
 
 1. Create Indexes
