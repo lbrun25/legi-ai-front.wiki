@@ -173,7 +173,7 @@ DECLARE
     partition_number INT;
 BEGIN
     FOR partition_number IN 0..2 LOOP
-        EXECUTE format('CREATE INDEX legal_decisions_index_%s ON legaldecisions_part_%s
+        EXECUTE format('CREATE INDEX legal_decisions_index_%s ON legal_decisions_partition_%s
                         using hnsw ((sub_vector(embeddings, 256)::vector(256)) vector_ip_ops)
                         with (m = 32, ef_construction = 400);', partition_number, partition_number);
     END LOOP;
