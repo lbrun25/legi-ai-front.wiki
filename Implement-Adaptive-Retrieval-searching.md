@@ -11,7 +11,7 @@ DECLARE
 BEGIN
     FOR partition_number IN 0..4 LOOP
         EXECUTE format('CREATE INDEX articles_light_index_%s ON articles_light_partition_%s
-                        USING hnsw ((sub_vector(embedding, 256)::vector(256)) vector_ip_ops)
+                        USING hnsw ((sub_vector(embedding, 512)::vector(512)) vector_ip_ops)
                         WITH (m = 32, ef_construction = 400);', partition_number, partition_number);
     END LOOP;
 END $$;
@@ -22,16 +22,16 @@ END $$;
 Ideally, it should be a single function that takes the partition index as a parameter.
 
 ```sql
-create or replace function match_articles_light_part_0_adaptive(
+create or replace function match_articles_part_0_adaptive(
   query_embedding vector(1536),
   match_count int
 )
-returns setof articles_light_partition_0
+returns setof articles_large_partition_0
 language sql
 as $$
 with shortlist as (
   select *
-  from articles_light_partition_0
+  from articles_large_partition_0
   order by
     sub_vector(embedding, 256)::vector(256) <#> (
       select sub_vector(query_embedding, 256)::vector(256)
