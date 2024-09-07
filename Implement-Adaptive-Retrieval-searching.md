@@ -98,8 +98,8 @@ DECLARE
     partition_number INT;
 BEGIN
     FOR partition_number IN 0..2 LOOP
-        EXECUTE format('CREATE INDEX legal_doctrine_index_%s ON legaldoctrine_part_%s
-                        using hnsw ((sub_vector(embeddings, 512)::vector(512)) vector_ip_ops)
+        EXECUTE format('CREATE INDEX legal_doctrine_index_%s ON legal_doctrine_partition_%s
+                        using hnsw ((sub_vector("embeddings_OpenAI", 512)::vector(512)) vector_ip_ops)
                         with (m = 32, ef_construction = 400);', partition_number, partition_number);
     END LOOP;
 END $$;
