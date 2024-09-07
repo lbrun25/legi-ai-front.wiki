@@ -187,12 +187,12 @@ create or replace function match_decisions_part_0_adaptive(
   query_embedding vector(1536),
   match_count int
 )
-returns setof legaldecisions_part_0
+returns setof legal_decisions_partition_0
 language sql
 as $$
 with shortlist as (
   select *
-  from legaldecisions_part_0
+  from legal_decisions_partition_0
   order by
     sub_vector(embeddings, 256)::vector(256) <#> (
       select sub_vector(query_embedding, 256)::vector(256)
@@ -209,12 +209,12 @@ create or replace function match_decisions_part_1_adaptive(
   query_embedding vector(1536),
   match_count int
 )
-returns setof legaldecisions_part_1
+returns setof legal_decisions_partition_1
 language sql
 as $$
 with shortlist as (
   select *
-  from legaldecisions_part_1
+  from legal_decisions_partition_1
   order by
     sub_vector(embeddings, 256)::vector(256) <#> (
       select sub_vector(query_embedding, 256)::vector(256)
