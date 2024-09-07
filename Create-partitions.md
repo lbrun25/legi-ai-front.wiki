@@ -185,7 +185,8 @@ CREATE TABLE "LegalDecisions" (
     "ficheArret" text,
     "decisionContent" text,
     "decisionLink" text,
-    embeddings vector(1024)
+    embeddings vector(1024),
+    "embeddings_OpenAI" halfvec(3072)
 )
 partition by hash (id);
 
