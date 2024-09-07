@@ -254,12 +254,12 @@ create or replace function match_doctrines_part_0_adaptive(
   query_embedding vector(1536),
   match_count int
 )
-returns setof legaldoctrine_part_0
+returns setof legal_doctrine_partition_0
 language sql
 as $$
 with shortlist as (
   select *
-  from legaldoctrine_part_0
+  from legal_doctrine_partition_0
   order by
     sub_vector("embeddings_OpenAI", 256)::vector(256) <#> (
       select sub_vector(query_embedding, 256)::vector(256)
