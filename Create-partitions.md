@@ -204,7 +204,7 @@ CREATE TABLE legal_decisions_partition_9 PARTITION OF "LegalDecisions" FOR VALUE
 
 Finally, insert the data from the old table to the new partitioned table:
 ```sql
-INSERT INTO "LegalDecisions" (id, number, date, juridiction, "ficheArret", "decisionContent", "decisionLink", embedding, "embeddings_OpenAI")
-SELECT id, number, date, juridiction, "ficheArret", "decisionContent", "decisionLink", embedding, "embeddings_OpenAI"
+INSERT INTO "LegalDecisions" (id, number, date, juridiction, "ficheArret", "decisionContent", "decisionLink", embeddings, "embeddings_OpenAI")
+SELECT id, number, date, juridiction, "ficheArret", "decisionContent", "decisionLink", embeddings, "embeddings_OpenAI"
 FROM "LegalDecisions_old";
 ```
