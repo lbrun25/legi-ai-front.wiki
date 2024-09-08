@@ -1,1 +1,1 @@
-Welcome to the legi-ai-front wiki!
+To implement the adaptive vector search, you need to partitioned the table then create the index and method for each partition.
